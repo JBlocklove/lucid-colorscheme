@@ -23,7 +23,6 @@ esac
 mkdir -p "$state"
 echo "$mode" >"$state/mode"
 ln -sfn "$files/zathura/lucid-$mode" "$state/zathura"
-ln -sfn "$files/hyprland/lucid-$mode.conf" "$state/hyprland.conf"
 ln -sfn "$files/hyprland/lucid-$mode.lua" "$state/hyprland.lua"
 ln -sfn "$files/neomutt/lucid-$mode.muttrc" "$state/neomutt.muttrc"
 
