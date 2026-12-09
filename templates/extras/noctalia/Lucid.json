@@ -1,8 +1,8 @@
 {
   "dark": {
-    "mPrimary": "{{dark.blue}}",
+    "mPrimary": "{{dark.purple}}",
     "mOnPrimary": "{{dark.on_accent}}",
-    "mSecondary": "{{dark.purple}}",
+    "mSecondary": "{{dark.blue}}",
     "mOnSecondary": "{{dark.on_accent}}",
     "mTertiary": "{{dark.green}}",
     "mOnTertiary": "{{dark.on_accent}}",
