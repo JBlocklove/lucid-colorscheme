@@ -1,0 +1,43 @@
+#!/bin/sh
+# lucid-mode [dark|light]   switch everything to that variant; no argument toggles
+# lucid-mode --links        only (re)create the links, for the current variant
+#
+# Programs that load a single file (zathura, Hyprland, NeoMutt) load a link in ~/.local/state/lucid, which this points at the variant in ~/.config/lucid.
+set -eu
+
+files="$HOME/.config/lucid"
+state="$HOME/.local/state/lucid"
+mode="$(cat "$state/mode" 2>/dev/null || echo dark)"
+
+case "${1:-}" in
+dark | light) mode="$1" ;;
+"") if [ "$mode" = dark ]; then mode=light; else mode=dark; fi ;;
+--links) ;;
+*)
+	echo "usage: lucid-mode [dark|light|--links]" >&2
+	exit 1
+	;;
+esac
+
+# TODO: Make this more generic for adding programs in the future? Or just leave it because I won't be adding that many programs...
+mkdir -p "$state"
+echo "$mode" >"$state/mode"
+ln -sfn "$files/zathura/lucid-$mode" "$state/zathura"
+ln -sfn "$files/hyprland/lucid-$mode.conf" "$state/hyprland.conf"
+ln -sfn "$files/hyprland/lucid-$mode.lua" "$state/hyprland.lua"
+ln -sfn "$files/neomutt/lucid-$mode.muttrc" "$state/neomutt.muttrc"
+
+if [ "${1:-}" = --links ]; then exit 0; fi
+
+# Tell running programs to switch if possible. Each line does nothing if its program isn't running
+if [ "$mode" = dark ]; then signal=USR1; else signal=USR2; fi
+pkill "-$signal" -x foot || true
+for window in $(busctl --user list --no-legend 2>/dev/null | grep -o '^org\.pwmt\.zathura\.PID-[0-9]*' || true); do
+	busctl --user call "$window" /org/pwmt/zathura org.pwmt.zathura SourceConfig >/dev/null 2>&1 || true
+done
+hyprctl reload >/dev/null 2>&1 || true
+
+# When noctalia runs this from its hook it has already switched itself
+if [ -z "${NOCTALIA_THEME_MODE:-}" ]; then
+	noctalia msg theme-mode-set "$mode" >/dev/null 2>&1 || true
+fi
