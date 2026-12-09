@@ -22,6 +22,7 @@ esac
 # TODO: Make this more generic for adding programs in the future? Or just leave it because I won't be adding that many programs...
 mkdir -p "$state"
 echo "$mode" >"$state/mode"
+echo "initial-color-theme=$mode" > "$state/foot.ini"
 ln -sfn "$files/zathura/lucid-$mode" "$state/zathura"
 ln -sfn "$files/hyprland/lucid-$mode.lua" "$state/hyprland.lua"
 ln -sfn "$files/neomutt/lucid-$mode.muttrc" "$state/neomutt.muttrc"
