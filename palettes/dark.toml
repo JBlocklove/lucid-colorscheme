@@ -22,7 +22,7 @@ selection    = "#464163"  # visual selection
 # Foregrounds, faintest to strongest
 fg_gutter    = "#5c617d"  # line numbers, end-of-line markers
 fg_faint     = "#828aab"  # brackets, delimiters, inactive text
-comment      = "#a0a2be"  # comments: low chroma so they don't blend into the blue background
+comment      = "#8192e2"  # comments: low chroma so they don't blend into the blue background
 fg_dim       = "#b5c5e0"  # secondary text, statusline
 fg           = "#c5e1fb"  # main text
 fg_strong    = "#e4f3fa"  # emphasis, terminal bright white
@@ -39,7 +39,7 @@ yellow       = "#fcc369"  # types, modules, warnings
 green        = "#39eeba"  # strings, added lines
 teal         = "#41dfcf"  # characters, hints
 cyan         = "#13dcf6"  # operators, info
-blue         = "#63adfe"  # functions, changed lines, titles
+blue         = "#4f99ff"  # functions, changed lines, titles
 lavender     = "#adb0f6"  # fields, properties, current line number
 purple       = "#c59efe"  # keywords
 pink         = "#eca9ef"  # escapes, macros, special symbols

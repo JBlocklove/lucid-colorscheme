@@ -15,8 +15,8 @@ color search              bold #c59efe      default
 color message             #13dcf6             default
 color error               #ff898b              default
 color warning             #fcc369           default
-color prompt              #63adfe             default
-color progress            #1b1c2e        #63adfe
+color prompt              #4f99ff             default
+color progress            #1b1c2e        #4f99ff
 color markers             #ff898b              default
 color tilde               #383b52        default
 
@@ -26,19 +26,19 @@ color index               #c59efe           default  ~A
 color index_number        #c59efe           default
 color index_author        #13dcf6             default
 color index_subject       #e4f3fa        default
-color index_date          #63adfe             default
+color index_date          #4f99ff             default
 
 color index               bold #c59efe      default  ~N   # new
 color index_author        bold #39eeba       default  ~N
 color index_subject       bold #c59efe      default  ~N
-color index_date          bold #63adfe        default  ~N
+color index_date          bold #4f99ff        default  ~N
 
 color index               bold #fcc369      default  ~T   # tagged
 color index_author        bold #ff898b         default  ~T
 color index_subject       bold #e4f3fa   default  ~T
 
 # Message headers
-color hdrdefault          #63adfe             default
+color hdrdefault          #4f99ff             default
 color header              bold #c59efe      default  '^from:'
 color header              bold #13dcf6        default  '^subject:'
 color header              bold #e4f3fa   default  '^b?cc:'
@@ -46,7 +46,7 @@ color header              bold #e4f3fa   default  '^b?cc:'
 # Message body
 color quoted0             #fcc369           default
 color quoted1             #39eeba            default
-color quoted2             #63adfe             default
+color quoted2             #4f99ff             default
 color quoted3             #13dcf6             default
 color quoted4             #ff898b              default
 color quoted5             bold #ff898b         default
@@ -57,9 +57,9 @@ color italic              italic #c5e1fb        default
 color underline           underline #c5e1fb     default
 
 color body                bold #ff898b         default  '[-a-z_0-9.%$+]+@[-a-z_0-9.]+'
-color body                bold #63adfe        default  '(https?|ftp)://[^ >)]+'
+color body                bold #4f99ff        default  '(https?|ftp)://[^ >)]+'
 color body                #39eeba            default  '`[^`]*`'
-color body                bold #63adfe        default  '^# .*'
+color body                bold #4f99ff        default  '^# .*'
 color body                bold #13dcf6        default  '^## .*'
 color body                bold #39eeba       default  '^### .*'
 color body                #fcc369           default  '^[[:space:]]*[-*] '
@@ -73,9 +73,9 @@ color body                bold #fcc369      default  '^gpg: '
 color body                bold #1b1c2e   #ff898b  '^gpg: BAD signature from.*'
 
 # Compose screen
-color compose header            #63adfe       default
+color compose header            #4f99ff       default
 color compose security_encrypt  #39eeba      default
-color compose security_sign     #63adfe       default
+color compose security_sign     #4f99ff       default
 color compose security_both     #41dfcf       default
 color compose security_none     #828aab   default
 

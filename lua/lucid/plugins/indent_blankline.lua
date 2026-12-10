@@ -5,8 +5,8 @@
 -- snacks.indent.
 return function(c)
 	return {
-		IblIndent = { fg = c.bg_strong },
-		IblWhitespace = { fg = c.bg_strong },
-		IblScope = { fg = c.fg_faint },
+        IblIndent = { fg = c.fg_gutter },
+        IblWhitespace = { fg = c.fg_gutter },
+        IblScope = { fg = c.pink },
 	}
 end

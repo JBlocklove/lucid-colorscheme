@@ -10,7 +10,7 @@ return {
 
 	fg_gutter = "#5c617d",
 	fg_faint = "#828aab",
-	comment = "#a0a2be",
+	comment = "#8192e2",
 	fg_dim = "#b5c5e0",
 	fg = "#c5e1fb",
 	fg_strong = "#e4f3fa",
@@ -23,7 +23,7 @@ return {
 	green = "#39eeba",
 	teal = "#41dfcf",
 	cyan = "#13dcf6",
-	blue = "#63adfe",
+	blue = "#4f99ff",
 	lavender = "#adb0f6",
 	purple = "#c59efe",
 	pink = "#eca9ef",
@@ -39,7 +39,7 @@ return {
 	-- ANSI 0–15, same as the foot config
 	terminal = {
 		"#383b52", "#ff898b", "#39eeba", "#fcc369",
-		"#63adfe", "#c59efe", "#13dcf6", "#b5c5e0",
+		"#4f99ff", "#c59efe", "#13dcf6", "#b5c5e0",
 		"#828aab", "#ffa5a4", "#52ffca", "#ffd89d",
 		"#83bdff", "#d4b8ff", "#67e9ff", "#e4f3fa",
 	},

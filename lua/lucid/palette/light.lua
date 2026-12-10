@@ -10,7 +10,7 @@ return {
 
 	fg_gutter = "#a1a8c2",
 	fg_faint = "#8790ac",
-	comment = "#787896",
+	comment = "#576cb7",
 	fg_dim = "#4c5777",
 	fg = "#273357",
 	fg_strong = "#161c3b",

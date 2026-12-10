@@ -2,7 +2,7 @@
   "dark": {
     "mPrimary": "#c59efe",
     "mOnPrimary": "#1b1c2e",
-    "mSecondary": "#63adfe",
+    "mSecondary": "#4f99ff",
     "mOnSecondary": "#1b1c2e",
     "mTertiary": "#39eeba",
     "mOnTertiary": "#1b1c2e",
@@ -28,7 +28,7 @@
         "red": "#ff898b",
         "green": "#39eeba",
         "yellow": "#fcc369",
-        "blue": "#63adfe",
+        "blue": "#4f99ff",
         "magenta": "#c59efe",
         "cyan": "#13dcf6",
         "white": "#b5c5e0"

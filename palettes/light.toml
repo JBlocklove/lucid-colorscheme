@@ -20,7 +20,7 @@ selection    = "#d0c8f3"  # visual selection
 # Foregrounds, faintest to strongest
 fg_gutter    = "#a1a8c2"  # line numbers, end-of-line markers
 fg_faint     = "#8790ac"  # brackets, delimiters, inactive text
-comment      = "#787896"  # comments
+comment      = "#576cb7"  # comments
 fg_dim       = "#4c5777"  # secondary text, statusline
 fg           = "#273357"  # main text: deep indigo rather than black
 fg_strong    = "#161c3b"  # emphasis, terminal bright white

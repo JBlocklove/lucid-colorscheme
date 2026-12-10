@@ -31,7 +31,7 @@ return function(c)
 		groups["BufferLineDuplicate" .. state] = { fg = c.fg_faint, bg = bg, italic = true }
 		groups["BufferLineCloseButton" .. state] = { fg = current and c.red or c.fg_faint, bg = bg }
 		groups["BufferLineModified" .. state] = { fg = c.orange, bg = bg }
-		groups["BufferLineSeparator" .. state] = { fg = c.fg_faint, bg = bg }
+		groups["BufferLineSeparator" .. state] = { fg = c.comment, bg = bg }
 		groups["BufferLinePick" .. state] = { fg = c.red, bg = bg, bold = true }
 		groups["BufferLineDiagnostic" .. state] = { fg = c.fg_dim, bg = bg }
 		for kind, color in pairs(diagnostics) do

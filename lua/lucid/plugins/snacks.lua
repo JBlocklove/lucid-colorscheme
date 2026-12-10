@@ -4,8 +4,8 @@
 return function(c)
 	return {
 		-- indent: quiet guides, a grey (not pink) scope; same as indent_blankline.lua
-		SnacksIndent = { fg = c.bg_strong },
-		SnacksIndentScope = { fg = c.fg_faint },
+		SnacksIndent = { fg = c.fg_gutter },
+		SnacksIndentScope = { fg = c.pink },
 
 		-- picker: matches in the same blue as completion menus
 		SnacksPickerMatch = { link = "PmenuMatch" },
