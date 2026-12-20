@@ -1,6 +1,7 @@
-% lucid front page: page 1 dark, page 2 light.
-% The colors come from colors-dark.tex and colors-light.tex, which lucid.py generates from palette toml files
-%This file is the layout of the palette page
+% lucid palette page: page 1 dark, page 2 light.
+% This file is the layout. The colors come from colors-dark.tex and
+% colors-light.tex, which `lua build.lua` generates from lua/lucid/palette/.
+% Build with xelatex.
 
 \documentclass{article}
 \usepackage[paperwidth=11in,paperheight=8.5in,margin=0pt]{geometry}
@@ -11,17 +12,14 @@
 \usepackage{fontspec}
 \pagestyle{empty}
 
-% Fonts: Atkinson Hyperlegible if installed, otherwise common fallbacks.
-\IfFontExistsTF{Atkinson Hyperlegible Next}
-  {\setmainfont{Atkinson Hyperlegible Next}}
-  {\IfFontExistsTF{Inter}{\setmainfont{Inter}}{}}
-\IfFontExistsTF{Atkinson Hyperlegible Next ExtraBold}
-  {\newfontfamily\displayfont{Atkinson Hyperlegible Next ExtraBold}}
-  {\newcommand\displayfont{\bfseries}}
-\IfFontExistsTF{Atkinson Hyperlegible Mono}
-  {\setmonofont{Atkinson Hyperlegible Mono}}
-  {\IfFontExistsTF{JetBrains Mono}{\setmonofont{JetBrains Mono}}
-    {\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}}{}}}
+% Fonts: Latin Modern Sans and Mono. They come with every TeX Live (they're
+% fontspec's own default), so the page looks the same wherever it's built.
+% Loaded by file name, so they don't need to be installed as system fonts.
+\setmainfont{lmsans10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-oblique, BoldItalicFont=*-boldoblique]
+\setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular, ItalicFont=*-italic,
+  BoldFont=lmmonolt10-bold, BoldItalicFont=lmmonolt10-boldoblique]
+\newcommand\displayfont{\bfseries}
 
 %% colors
 % \lucidcolor{name}{rrggbb} defines the color l-name and the macro \hex{name}.
@@ -76,12 +74,12 @@
 \newcommand\Cur{{\setlength\fboxsep{0pt}\colorbox{l-fg}{\strut\phantom{x}}}}
 \begin{SaveVerbatim}[commandchars=\\«»]{term}
 \TB«4»«~/src/lucid» \T«5»«main» \T«2»«›» git status --short
- \T«1»«M» palettes/light.toml
+ \T«1»«M» lua/lucid/palette/light.lua
 \T«1»«??» \TB«15»«notes.md»
-\TB«4»«~/src/lucid» \T«5»«main» \T«2»«›» ./lucid.py | tail -3
+\TB«4»«~/src/lucid» \T«5»«main» \T«2»«›» lua build.lua | tail -3
+extras/firefox/manifest.json
+docs/colors-dark.tex
 docs/colors-light.tex
-extras/foot/lucid-light.ini
-lua/lucid/palette/light.lua
 \TB«4»«~/src/lucid» \T«5»«main» \T«2»«›» cd docs && x\T«8»«elatex lucid.tex»\Cur
 \end{SaveVerbatim}
 
@@ -166,7 +164,7 @@ lua/lucid/palette/light.lua
 
 %% footer
 \node[anchor=base west, text=l-fg_faint, inner sep=0, font=\fontsize{7.5}{9}\selectfont] at (0.55,0.5)
-  {Colors from palettes/#1.toml};
+  {Colors from lua/lucid/palette/#1.lua};
 \node[anchor=base east, text=l-fg_faint, inner sep=0, font=\ttfamily\fontsize{7.5}{9}\selectfont] at (10.45,0.5)
   {bg \hex{bg}\quad fg \hex{fg}};
 \end{tikzpicture}}}%

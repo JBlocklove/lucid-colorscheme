@@ -1,7 +1,6 @@
 -- which-key.nvim
--- which-key's own icon colors link to unrelated groups ("purple" icons come
--- out orange), and the grey one links to Normal, whose bg shows as a block
--- in the popup. These give each name the lucid color it says.
+-- which-key's own icon colors link to unrelated groups, similar to the issues with mini_icons.
+-- These give each name the lucid color it says.
 return function(c)
 	return {
 		WhichKeyIconAzure = { fg = c.cyan },

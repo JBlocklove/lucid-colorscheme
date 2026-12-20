@@ -1,7 +1,21 @@
+-- Firefox: a static theme add-on holding both variants; Firefox follows the
+-- system's light or dark setting. The flake zips it into an .xpi. JSON has
+-- no comments, so the file has no header.
+--
+-- Tabs: the selected tab is the background furthest from the tab bar (frame),
+-- so it stands out even when userChrome hides the tab line. In dark that's
+-- bg_strong, the lightest background; in light the backgrounds get darker
+-- toward bg_darker, so it's on_accent, the lightest color in the palette.
+-- Background tabs use the dimmer text color that stays readable on the tab
+-- bar (fg_faint in dark, fg_dim in light) and the selected tab fg_strong.
+-- tab_background_separator is left out: Firefox stopped drawing it in 89.
+return {
+	path = "extras/firefox/manifest.json",
+	template = [=[
 {
   "manifest_version": 2,
   "name": "Lucid",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Lucid color scheme. Light when the system is light, dark when it is dark.",
   "browser_specific_settings": {
     "gecko": { "id": "{f9724e74-93e3-4e31-8970-3c2ab41e8bd2}" }
@@ -11,11 +25,10 @@
       "frame": "{{light.bg_darker}}",
       "frame_inactive": "{{light.bg_darker}}",
       "tab_background_text": "{{light.fg_dim}}",
-      "tab_selected": "{{light.bg_dark}}",
-      "tab_text": "{{light.fg}}",
+      "tab_selected": "{{light.on_accent}}",
+      "tab_text": "{{light.fg_strong}}",
       "tab_line": "{{light.blue}}",
       "tab_loading": "{{light.blue}}",
-      "tab_background_separator": "{{light.border}}",
       "toolbar": "{{light.bg_dark}}",
       "toolbar_text": "{{light.fg}}",
       "bookmark_text": "{{light.fg}}",
@@ -54,12 +67,11 @@
     "colors": {
       "frame": "{{dark.bg_darker}}",
       "frame_inactive": "{{dark.bg_darker}}",
-      "tab_background_text": "{{dark.fg_dim}}",
-      "tab_selected": "{{dark.bg_dark}}",
-      "tab_text": "{{dark.fg}}",
+      "tab_background_text": "{{dark.fg_faint}}",
+      "tab_selected": "{{dark.bg_strong}}",
+      "tab_text": "{{dark.fg_strong}}",
       "tab_line": "{{dark.blue}}",
       "tab_loading": "{{dark.blue}}",
-      "tab_background_separator": "{{dark.border}}",
       "toolbar": "{{dark.bg_dark}}",
       "toolbar_text": "{{dark.fg}}",
       "bookmark_text": "{{dark.fg}}",
@@ -94,4 +106,6 @@
     },
     "properties": { "color_scheme": "dark" }
   }
+}
+]=],
 }

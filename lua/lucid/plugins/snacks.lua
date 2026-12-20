@@ -3,7 +3,7 @@
 -- These are the exceptions.
 return function(c)
 	return {
-		-- indent: quiet guides, a grey (not pink) scope; same as indent_blankline.lua
+		-- indent: quiet guides, a  pink scope
 		SnacksIndent = { fg = c.fg_gutter },
 		SnacksIndentScope = { fg = c.pink },
 

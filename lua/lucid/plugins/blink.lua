@@ -1,8 +1,8 @@
 -- blink.cmp
--- blink links its groups to Pmenu/NormalFloat, which mostly works. Without
--- this file: matched characters aren't highlighted (blink uses
--- BlinkCmpLabelMatch but never defines it), every kind icon is plain text,
--- and borders are drawn in the text color.
+-- blink links its groups to Pmenu/NormalFloat, which mostly works.
+-- Without this file: matched characters aren't highlighted (blink uses BlinkCmpLabelMatch but never defines it), every kind icon is plain text, and borders are drawn in the text color.
+
+-- TODO: Look at redoing these colors a bit, contrast is good but it's a little ugly
 return function(c)
 	return {
 		BlinkCmpLabelMatch = { link = "PmenuMatch" },
@@ -12,8 +12,7 @@ return function(c)
 		BlinkCmpDocSeparator = { fg = c.border, bg = c.bg },
 		BlinkCmpSignatureHelpBorder = { link = "FloatBorder" },
 
-		-- Kind icons take the color of the syntax they stand for, so a
-		-- function is blue here and in the code.
+		-- Kind icons take the color of the syntax they stand for
 		BlinkCmpKindText = { fg = c.fg_dim },
 		BlinkCmpKindMethod = { link = "@function.method" },
 		BlinkCmpKindFunction = { link = "@function" },

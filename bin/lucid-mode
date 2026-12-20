@@ -1,43 +1,108 @@
 #!/bin/sh
-# lucid-mode [dark|light]   switch everything to that variant; no argument toggles
-# lucid-mode --links        only (re)create the links, for the current variant
+# lucid-mode <program> [dark|light|off]   switch one program; with no mode, toggle
+#                                         between dark and light (off goes to dark)
+# lucid-mode --links                      set up anything missing, in dark (run once
+#                                         after installing or updating lucid)
 #
-# Programs that load a single file (zathura, Hyprland, NeoMutt) load a link in ~/.local/state/lucid, which this points at the variant in ~/.config/lucid.
+# Each program loads one file from ~/.local/state/lucid when it starts. This changes that file and tells the running program, and nothing else.
+#   foot      foot.ini        the variant new windows open in (also switches open windows)
+#   zathura   zathura         link to the dark, light or off file in ~/.config/lucid
+#   hyprland  hyprland.lua    link to the dark or light file
+#   neomutt   neomutt.muttrc  "  (NeoMutt's F7 macro re-reads it)
+#
+# off sets a program's own colors back. It works for any program with a lucid-off file in ~/.config/lucid; for now that's zathura.
 set -eu
 
 files="$HOME/.config/lucid"
 state="$HOME/.local/state/lucid"
-mode="$(cat "$state/mode" 2>/dev/null || echo dark)"
+mkdir -p "$state"
 
-case "${1:-}" in
-dark | light) mode="$1" ;;
-"") if [ "$mode" = dark ]; then mode=light; else mode=dark; fi ;;
---links) ;;
-*)
-	echo "usage: lucid-mode [dark|light|--links]" >&2
+usage() {
+	echo "usage: lucid-mode foot|zathura|hyprland|neomutt [dark|light|off]" >&2
 	exit 1
+}
+
+# The file a program loads from $state, and the file in $files it links to for a mode. foot's file holds a setting instead of being a link.
+name() {
+	case "$1" in
+	foot) echo foot.ini ;;
+	zathura) echo zathura ;;
+	hyprland) echo hyprland.lua ;;
+	neomutt) echo neomutt.muttrc ;;
+	esac
+}
+target() {
+	case "$1" in
+	zathura) echo "$files/zathura/lucid-$2" ;;
+	hyprland) echo "$files/hyprland/lucid-$2.lua" ;;
+	neomutt) echo "$files/neomutt/lucid-$2.muttrc" ;;
+	esac
+}
+
+# Point a program at a mode
+point() {
+	if [ "$1" = foot ]; then
+		echo "initial-color-theme=$2" >"$state/foot.ini"
+	else
+		ln -sfn "$(target "$1" "$2")" "$state/$(name "$1")"
+	fi
+}
+
+# The mode a program is pointed at now (dark if it isn't set up yet)
+current() {
+	if [ "$1" = foot ]; then
+		now="$(cat "$state/foot.ini" 2>/dev/null || true)"
+	else
+		now="$(readlink "$state/$(name "$1")" 2>/dev/null || true)"
+	fi
+	case "$now" in
+	*=light | *lucid-light*) echo light ;;
+	*lucid-off*) echo off ;;
+	*) echo dark ;;
+	esac
+}
+
+program="${1:-}"
+case "$program" in
+foot | zathura | hyprland | neomutt) ;;
+--links)
+	for program in foot zathura hyprland neomutt; do
+		point "$program" "$(current "$program")"
+	done
+	exit 0
 	;;
+*) usage ;;
 esac
 
-# TODO: Make this more generic for adding programs in the future? Or just leave it because I won't be adding that many programs...
-mkdir -p "$state"
-echo "$mode" >"$state/mode"
-echo "initial-color-theme=$mode" > "$state/foot.ini"
-ln -sfn "$files/zathura/lucid-$mode" "$state/zathura"
-ln -sfn "$files/hyprland/lucid-$mode.lua" "$state/hyprland.lua"
-ln -sfn "$files/neomutt/lucid-$mode.muttrc" "$state/neomutt.muttrc"
-
-if [ "${1:-}" = --links ]; then exit 0; fi
-
-# Tell running programs to switch if possible. Each line does nothing if its program isn't running
-if [ "$mode" = dark ]; then signal=USR1; else signal=USR2; fi
-pkill "-$signal" -x foot || true
-for window in $(busctl --user list --no-legend 2>/dev/null | grep -o '^org\.pwmt\.zathura\.PID-[0-9]*' || true); do
-	busctl --user call "$window" /org/pwmt/zathura org.pwmt.zathura SourceConfig >/dev/null 2>&1 || true
-done
-hyprctl reload >/dev/null 2>&1 || true
-
-# When noctalia runs this from its hook it has already switched itself
-if [ -z "${NOCTALIA_THEME_MODE:-}" ]; then
-	noctalia msg theme-mode-set "$mode" >/dev/null 2>&1 || true
+mode="${2:-}"
+if [ -z "$mode" ]; then
+	if [ "$(current "$program")" = dark ]; then mode=light; else mode=dark; fi
 fi
+case "$mode" in
+dark | light) ;;
+off)
+	if [ "$program" = foot ] || [ ! -e "$(target "$program" off)" ]; then
+		echo "lucid-mode: $program has no off mode" >&2
+		exit 1
+	fi
+	;;
+*) usage ;;
+esac
+
+point "$program" "$mode"
+
+# Tell the running program. Nothing happens if it isn't running.
+case "$program" in
+foot)
+	if [ "$mode" = dark ]; then signal=USR1; else signal=USR2; fi
+	pkill "-$signal" -x foot || true
+	;;
+zathura)
+	for window in $(busctl --user list --no-legend 2>/dev/null | grep -o '^org\.pwmt\.zathura\.PID-[0-9]*' || true); do
+		busctl --user call "$window" /org/pwmt/zathura org.pwmt.zathura SourceConfig >/dev/null 2>&1 || true
+	done
+	;;
+hyprland)
+	hyprctl reload >/dev/null 2>&1 || true
+	;;
+esac

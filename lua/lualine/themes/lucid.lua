@@ -1,6 +1,6 @@
--- lualine finds this file when you set  options = { theme = "lucid" }.
--- a, b, c are the sections from the outside in. Modes without b or c
--- reuse the ones from normal.
+-- lualine finds this file when you set  options = { theme = "lucid" }
+-- a, b, c are the sections from the outside in
+-- Modes without b or c reuse the ones from normal
 local c = require("lucid.palette." .. vim.o.background)
 
 local function mode(color)

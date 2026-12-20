@@ -1,8 +1,7 @@
 -- bufferline.nvim
--- Everything on the editor background: current buffer bold italic, others
--- dimmed, names tinted by diagnostics, grey separators. bufferline only
--- fills in groups the colorscheme hasn't set (its `themable` option, on by
--- default), so don't pass a `highlights` table in bufferline's setup.
+-- Everything on the editor background
+--      - current buffer bold italic, others dimmed
+--      - names tinted by diagnostics
 return function(c)
 	local bg = c.bg
 	local diagnostics = { Error = c.red, Warning = c.yellow, Info = c.cyan, Hint = c.teal }

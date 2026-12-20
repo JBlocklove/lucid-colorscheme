@@ -1,3 +1,8 @@
+-- Noctalia: both variants in one color scheme file, so each color names its
+-- palette ({{dark.bg}}). JSON has no comments, so the file has no header.
+return {
+	path = "extras/noctalia/Lucid.json",
+	template = [=[
 {
   "dark": {
     "mPrimary": "{{dark.purple}}",
@@ -17,12 +22,12 @@
     "mHover": "{{dark.bg_strong}}",
     "mOnHover": "{{dark.fg}}",
     "terminal": {
-      "background": "{{dark.background}}",
-      "foreground": "{{dark.foreground}}",
-      "cursor": "{{dark.foreground}}",
-      "cursorText": "{{dark.background}}",
-      "selectionBg": "{{dark.selection_bg}}",
-      "selectionFg": "{{dark.selection_fg}}",
+      "background": "{{dark.bg}}",
+      "foreground": "{{dark.fg}}",
+      "cursor": "{{dark.fg}}",
+      "cursorText": "{{dark.bg}}",
+      "selectionBg": "{{dark.selection}}",
+      "selectionFg": "{{dark.fg}}",
       "normal": {
         "black": "{{dark.color0}}",
         "red": "{{dark.color1}}",
@@ -63,12 +68,12 @@
     "mHover": "{{light.bg_strong}}",
     "mOnHover": "{{light.fg}}",
     "terminal": {
-      "background": "{{light.background}}",
-      "foreground": "{{light.foreground}}",
-      "cursor": "{{light.foreground}}",
-      "cursorText": "{{light.background}}",
-      "selectionBg": "{{light.selection_bg}}",
-      "selectionFg": "{{light.selection_fg}}",
+      "background": "{{light.bg}}",
+      "foreground": "{{light.fg}}",
+      "cursor": "{{light.fg}}",
+      "cursorText": "{{light.bg}}",
+      "selectionBg": "{{light.selection}}",
+      "selectionFg": "{{light.fg}}",
       "normal": {
         "black": "{{light.color0}}",
         "red": "{{light.color1}}",
@@ -91,4 +96,6 @@
       }
     }
   }
+}
+]=],
 }

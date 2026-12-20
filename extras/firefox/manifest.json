@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Lucid",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Lucid color scheme. Light when the system is light, dark when it is dark.",
   "browser_specific_settings": {
     "gecko": { "id": "{f9724e74-93e3-4e31-8970-3c2ab41e8bd2}" }
@@ -11,11 +11,10 @@
       "frame": "#c8cfe4",
       "frame_inactive": "#c8cfe4",
       "tab_background_text": "#4c5777",
-      "tab_selected": "#d6dcee",
-      "tab_text": "#273357",
+      "tab_selected": "#f5f7fd",
+      "tab_text": "#161c3b",
       "tab_line": "#0e75e5",
       "tab_loading": "#0e75e5",
-      "tab_background_separator": "#b2bad2",
       "toolbar": "#d6dcee",
       "toolbar_text": "#273357",
       "bookmark_text": "#273357",
@@ -54,12 +53,11 @@
     "colors": {
       "frame": "#141625",
       "frame_inactive": "#141625",
-      "tab_background_text": "#b5c5e0",
-      "tab_selected": "#1b1c2e",
-      "tab_text": "#c5e1fb",
+      "tab_background_text": "#828aab",
+      "tab_selected": "#383b52",
+      "tab_text": "#e4f3fa",
       "tab_line": "#4f99ff",
       "tab_loading": "#4f99ff",
-      "tab_background_separator": "#474b64",
       "toolbar": "#1b1c2e",
       "toolbar_text": "#c5e1fb",
       "bookmark_text": "#c5e1fb",

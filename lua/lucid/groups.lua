@@ -1,5 +1,5 @@
 -- Every highlight group lucid sets, as  Group = { fg = ..., bg = ..., ... }.
--- Options are from :help nvim_set_hl(): fg, bg, sp, bold, italic, underline, undercurl, strikethrough, link, etc
+-- Options are from :help nvim_set_hl(): fg, bg, sp, bold, italic, underline, undercurl, strikethrough, link, etc.
 
 -- Neovim links most treesitter and LSP groups to classic groups.
 -- The treesitter section only lists things that should differ from their default link. Plugins that need more configuration will have a file in lua/lucid/plugins/ eventually

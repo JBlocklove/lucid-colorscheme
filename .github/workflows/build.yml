@@ -1,0 +1,60 @@
+# Regenerates extras/ and docs/ from lua/lucid/palette/ and commits the result.
+#
+# Don't commit those files yourself: push the palette or template change and
+# this adds a commit on top. Run `git pull --rebase` before your next push.
+
+name: build
+
+on:
+  push:
+    paths:
+      - "lua/lucid/palette/**"
+      - "lua/lucid/extra/**"
+      - "build.lua"
+      - "docs/lucid.tex"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer push replaces a run that hasn't finished.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Lua, XeLaTeX and pdftoppm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            lua5.4 texlive-xetex texlive-latex-recommended texlive-pictures fonts-lmodern poppler-utils
+
+      # Starting from an empty extras/ drops files from extras that were removed.
+      - name: Generate extras and docs/colors-*.tex
+        run: |
+          rm -rf extras
+          lua5.4 build.lua
+
+      # The PDF's date comes from the commit, not the clock, so rebuilding the
+      # same commit gives the same file and nothing new to commit.
+      - name: Build the palette PDF and PNGs
+        working-directory: docs
+        run: |
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH FORCE_SOURCE_DATE=1
+          xelatex -interaction=nonstopmode -halt-on-error lucid.tex
+          pdftoppm -png -r 144 -f 1 -l 1 -singlefile lucid.pdf lucid-dark
+          pdftoppm -png -r 144 -f 2 -l 2 -singlefile lucid.pdf lucid-light
+
+      # Commits only if something changed. A commit pushed with the workflow's
+      # own token doesn't start another run, so this can't loop.
+      - uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore(build): regenerate extras and docs"
+          file_pattern: "extras docs/colors-*.tex docs/lucid.pdf docs/*.png"

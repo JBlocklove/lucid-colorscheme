@@ -1,3 +1,3 @@
-docs/*.aux
-docs/*.log
-extras/firefox/*.xpi
+# LaTeX side files from building docs/lucid.pdf
+*.aux
+*.log

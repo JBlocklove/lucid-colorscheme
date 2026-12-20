@@ -1,0 +1,5 @@
+# Written by CI (.github/workflows/build.yml). GitHub collapses these in diffs.
+extras/** linguist-generated
+docs/colors-*.tex linguist-generated
+docs/lucid.pdf linguist-generated
+docs/*.png linguist-generated
